@@ -1,0 +1,44 @@
+services:
+
+  laravel:
+    build:
+      context: ../
+      dockerfile: Dockerfile
+    container_name: test-app
+    ports:
+      - 8100:80
+    volumes:
+      - ../:/var/www
+    depends_on:
+      - mysql
+
+
+  mysql:
+    image: mysql:8.0
+    container_name: test-db
+    restart: always
+    ports:
+      - 33062:3306
+    volumes:
+      - db:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: test
+      MYSQL_USER: test
+      MYSQL_PASSWORD: test
+
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.2
+    container_name: test-phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    ports:
+    - "8081:80"
+
+
+volumes:
+  db:
